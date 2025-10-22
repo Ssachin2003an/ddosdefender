@@ -209,8 +209,8 @@ const Home = () => {
                   <CardDescription>Last {history.length} checks</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="h-64">
-                    <ResponsiveContainer width="100%" height="100%">
+                  <div className="h-64" style={{ minHeight: '256px' }}>
+                    <ResponsiveContainer width="100%" height="100%" minHeight={256}>
                       <LineChart data={chartData}>
                         <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
                         <XAxis dataKey="check" stroke="#9CA3AF" />

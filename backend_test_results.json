@@ -1,0 +1,38 @@
+{
+  "timestamp": "2025-10-22T17:56:02.330280",
+  "total_tests": 6,
+  "passed_tests": 6,
+  "success_rate": 100.0,
+  "test_details": [
+    {
+      "test": "API Root Endpoint",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Check Endpoint - Valid URL",
+      "success": true,
+      "details": "Verdict: Possible DDoS"
+    },
+    {
+      "test": "Check Endpoint - Invalid URL",
+      "success": true,
+      "details": "Correctly rejected URL without protocol"
+    },
+    {
+      "test": "History Endpoint",
+      "success": true,
+      "details": "Retrieved 1 historical records"
+    },
+    {
+      "test": "Verdict Classification",
+      "success": true,
+      "details": "Found verdicts: ['Possible DDoS']"
+    },
+    {
+      "test": "Baseline EWMA Functionality",
+      "success": true,
+      "details": "Sample count increased from 3 to 5"
+    }
+  ]
+}

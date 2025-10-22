@@ -1,34 +1,262 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* Cybersecurity themed dark mode with neon accents */
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+  --cyber-bg: #0a0e14;
+  --cyber-bg-secondary: #111827;
+  --cyber-green: #10b981;
+  --cyber-cyan: #06b6d4;
+  --cyber-red: #ef4444;
+  --cyber-orange: #f59e0b;
+  --glass-bg: rgba(17, 24, 39, 0.7);
+  --glass-border: rgba(16, 185, 129, 0.2);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background: var(--cyber-bg);
+  color: #e5e7eb;
+  overflow-x: hidden;
 }
 
-.App-link {
-    color: #61dafb;
+code, pre {
+  font-family: 'Space Mono', monospace;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.cyber-bg {
+  background: linear-gradient(135deg, #0a0e14 0%, #111827 50%, #0f172a 100%);
+  position: relative;
+  min-height: 100vh;
+}
+
+.cyber-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(16, 185, 129, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: gridMove 20s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes gridMove {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(50px, 50px);
+  }
+}
+
+.disclaimer-banner {
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.2) 0%, rgba(245, 158, 11, 0.2) 100%);
+  border-bottom: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fbbf24;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  position: relative;
+  z-index: 20;
+}
+
+.title-text {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--cyber-green) 0%, var(--cyber-cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
+}
+
+.subtitle-text {
+  font-size: clamp(0.875rem, 2vw, 1.125rem);
+  color: #9ca3af;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.glass-card {
+  background: var(--glass-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(16, 185, 129, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(16, 185, 129, 0.2), inset 0 0 30px rgba(16, 185, 129, 0.08);
+}
+
+.cyber-input {
+  background: rgba(17, 24, 39, 0.8) !important;
+  border: 1px solid rgba(16, 185, 129, 0.3) !important;
+  color: #e5e7eb !important;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.875rem;
+  padding: 0.75rem 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cyber-input:focus {
+  border-color: var(--cyber-green) !important;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3) !important;
+  outline: none;
+}
+
+.cyber-input::placeholder {
+  color: #6b7280;
+}
+
+.cyber-button {
+  background: linear-gradient(135deg, var(--cyber-green) 0%, var(--cyber-cyan) 100%) !important;
+  color: #0a0e14 !important;
+  font-weight: 700 !important;
+  font-size: 0.875rem !important;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: none !important;
+  padding: 0.75rem 1.5rem !important;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cyber-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(16, 185, 129, 0.4) !important;
+}
+
+.cyber-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.cyber-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.verdict-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.verdict-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--verdict-color), transparent);
+}
+
+.verdict-normal {
+  --verdict-color: var(--cyber-green);
+  border-color: rgba(16, 185, 129, 0.4) !important;
+}
+
+.verdict-possible {
+  --verdict-color: var(--cyber-orange);
+  border-color: rgba(245, 158, 11, 0.4) !important;
+}
+
+.verdict-likely {
+  --verdict-color: var(--cyber-red);
+  border-color: rgba(239, 68, 68, 0.4) !important;
+}
+
+.verdict-icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 185, 129, 0.1);
+  border-radius: 12px;
+  border: 1px solid var(--verdict-color);
+  color: var(--verdict-color);
+}
+
+.metric-box {
+  background: rgba(17, 24, 39, 0.5);
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  text-align: center;
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+
+.metric-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--cyber-green);
+  font-family: 'Space Mono', monospace;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease-out;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .title-text {
+    font-size: 2rem;
+  }
+  
+  .subtitle-text {
+    font-size: 0.875rem;
+  }
+  
+  .metric-box {
+    padding: 0.75rem;
+  }
+  
+  .metric-value {
+    font-size: 1.25rem;
+  }
 }
